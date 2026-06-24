@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <title>Settings — Study Planner</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/analytics.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <style>
+      .settings-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .settings-card {
+        padding: 22px;
+      }
+      .settings-card h2 {
+        font-size: 1.05rem;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-glass);
+      }
+      .theme-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+      }
+      .theme-row span { font-size: 0.9rem; color: var(--text-secondary); }
+      .switch {
+        width: 50px;
+        height: 28px;
+        border-radius: 20px;
+        background: var(--bg-track);
+        position: relative;
+        cursor: pointer;
+        border: none;
+        flex-shrink: 0;
+      }
+      .switch::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.25s ease;
+        box-shadow: var(--shadow-soft);
+      }
+      body.dark .switch::after { transform: translateX(22px); }
+      body.dark .switch { background: var(--accent); }
+      .danger-zone {
+        border: 1px solid var(--danger-soft);
+      }
+      @media (max-width: 720px) {
+        .settings-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NavBar -->
+    <nav>
+      <ul>
+        <li class="logo">
+          <img src="../assets/logo.png" alt="Logo" />
+          <h2>Study Planner</h2>
+        </li>
+
+        <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+        <div class="nav-links">
+          <a href="../index.html">Dashboard</a>
+          <a href="./subjects.html">Subjects</a>
+          <a href="./analytics.html">Analytics</a>
+          <a href="./settings.html" class="active">Settings</a>
+        </div>
+
+        <li class="nav-right">
+          <div class="noti">
+            <img src="../assets/bell.png" alt="Notification" />
+            <div class="notification-menu">
+              <div class="notification-header">
+                <h4>Notifications</h4>
+                <span id="new-noti"></span>
+              </div>
+              <div class="notifications"></div>
+              <button class="view-all-btn">View All</button>
+            </div>
+          </div>
+
+          <div class="theme">
+            <img src="../assets/dark-mode.png" alt="Theme" />
+          </div>
+
+          <div class="profile">
+            <img src="../assets/profile.jpg" alt="Profile" />
+            <div class="profile-menu">
+              <div class="menu-profile">
+                <img src="../assets/profile.jpg" alt="Profile" />
+                <h3 id="menu-username"></h3>
+              </div>
+              <div class="menu-item">
+                <label for="name">Name: </label>
+                <input type="text" name="name" id="name" readonly />
+              </div>
+              <div class="menu-item">
+                <label for="goal">Daily Goal (hrs): </label>
+                <input type="text" name="goal" id="goal" readonly />
+              </div>
+              <div class="menu-item">
+                <span>Subjects:</span>
+                <strong id="subjects"></strong>
+              </div>
+              <div class="menu-item1">
+                <span>Streak: </span>
+                <strong id="streak"></strong>
+              </div>
+              <div class="menu-actions">
+                <button class="edit-btn">Edit</button>
+                <button class="save-btn hidden">Save</button>
+              </div>
+              <a href="./settings.html" class="menu-link">More settings →</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="date-time">
+        <div class="date"></div>
+        <div class="time"></div>
+      </div>
+    </nav>
+
+    <div class="page-wrap">
+      <h1 class="page-title">Settings</h1>
+      <p class="page-subtitle">Tune your profile, exam date, and appearance.</p>
+
+      <div class="settings-grid">
+        <!-- Profile settings -->
+        <section class="glass-card settings-card">
+          <h2>Profile</h2>
+          <form id="profile-form">
+            <div class="form-row">
+              <label for="set-name">Name</label>
+              <input type="text" id="set-name" placeholder="Your name" />
+            </div>
+            <div class="form-row">
+              <label for="set-goal">Daily Study Goal (hours)</label>
+              <input type="number" id="set-goal" min="0" step="0.5" value="6" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Profile</button>
+          </form>
+        </section>
+
+        <!-- Exam settings -->
+        <section class="glass-card settings-card">
+          <h2>Exam Countdown</h2>
+          <form id="exam-form">
+            <div class="form-row">
+              <label for="set-exam-name">Exam Name</label>
+              <input type="text" id="set-exam-name" placeholder="e.g. Final Examination" />
+            </div>
+            <div class="form-row">
+              <label for="set-exam-date">Exam Date</label>
+              <input type="date" id="set-exam-date" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Exam Date</button>
+          </form>
+        </section>
+
+        <!-- Appearance -->
+        <section class="glass-card settings-card">
+          <h2>Appearance</h2>
+          <div class="theme-row">
+            <span>Dark Mode</span>
+            <button type="button" class="switch" id="dark-mode-switch" aria-label="Toggle dark mode"></button>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;">
+            Your theme choice is saved on this device and applied across every page.
+          </p>
+        </section>
+
+        <!-- Danger zone -->
+        <section class="glass-card settings-card danger-zone">
+          <h2>Reset Data</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">
+            Clears every subject, task, session and stat stored on this device to start fresh. This can't be undone.
+          </p>
+          <button type="button" class="btn btn-danger btn-block" id="reset-data-btn">Reset All Data</button>
+        </section>
+      </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/streak.js"></script>
+    <script src="../js/analytics.js"></script>
+    <script src="../js/profile.js"></script>
+    <script src="../js/notification.js"></script>
+    <script src="../js/script.js"></script>
+
+    <script>
+      // Settings page logic — small enough to live inline rather than
+      // adding a dedicated settings.js for one form.
+      (function () {
+        const profileForm = document.getElementById("profile-form");
+        const nameInput = document.getElementById("set-name");
+        const goalInput = document.getElementById("set-goal");
+
+        const profile = Store.getProfile();
+        nameInput.value = profile.name || "";
+        goalInput.value = profile.goal || 6;
+
+        profileForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const p = Store.getProfile();
+          p.name = nameInput.value.trim();
+          p.goal = Number(goalInput.value) || 0;
+          Store.setProfile(p);
+
+          const stats = Store.getStats();
+          stats.dailyGoal = p.goal;
+          Store.setStats(stats);
+
+          showToast("Profile saved");
+        });
+
+        const examForm = document.getElementById("exam-form");
+        const examNameInput = document.getElementById("set-exam-name");
+        const examDateInput = document.getElementById("set-exam-date");
+
+        const exam = Store.getExam();
+        examNameInput.value = exam.name || "";
+        examDateInput.value = exam.date || "";
+
+        examForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          Store.setExam({
+            name: examNameInput.value.trim() || "Upcoming Exam",
+            date: examDateInput.value,
+          });
+          showToast("Exam date saved");
+        });
+
+        const darkSwitch = document.getElementById("dark-mode-switch");
+        function syncSwitch() {
+          darkSwitch.classList.toggle("on", document.body.classList.contains("dark"));
+        }
+        syncSwitch();
+        darkSwitch.addEventListener("click", () => {
+          document.querySelector(".theme img").click();
+          syncSwitch();
+        });
+
+        document.getElementById("reset-data-btn").addEventListener("click", () => {
+          if (!confirm("This will erase all your data to start fresh. Continue?")) return;
+          Store.resetAll();
+          showToast("Data reset — reloading...");
+          setTimeout(() => location.reload(), 800);
+        });
+      })();
+    </script>
+  </body>
+</html>

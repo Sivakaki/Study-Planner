@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <title>Analytics — Study Planner</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/analytics.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <!-- NavBar -->
+    <nav>
+      <ul>
+        <li class="logo">
+          <img src="../assets/logo.png" alt="Logo" />
+          <h2>Study Planner</h2>
+        </li>
+
+        <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+        <div class="nav-links">
+          <a href="../index.html">Dashboard</a>
+          <a href="./subjects.html">Subjects</a>
+          <a href="./analytics.html" class="active">Analytics</a>
+          <a href="./settings.html">Settings</a>
+        </div>
+
+        <li class="nav-right">
+          <div class="noti">
+            <img src="../assets/bell.png" alt="Notification" />
+            <div class="notification-menu">
+              <div class="notification-header">
+                <h4>Notifications</h4>
+                <span id="new-noti"></span>
+              </div>
+              <div class="notifications"></div>
+              <button class="view-all-btn">View All</button>
+            </div>
+          </div>
+
+          <div class="theme">
+            <img src="../assets/dark-mode.png" alt="Theme" />
+          </div>
+
+          <div class="profile">
+            <img src="../assets/profile.jpg" alt="Profile" />
+            <div class="profile-menu">
+              <div class="menu-profile">
+                <img src="../assets/profile.jpg" alt="Profile" />
+                <h3 id="menu-username"></h3>
+              </div>
+              <div class="menu-item">
+                <label for="name">Name: </label>
+                <input type="text" name="name" id="name" readonly />
+              </div>
+              <div class="menu-item">
+                <label for="goal">Daily Goal (hrs): </label>
+                <input type="text" name="goal" id="goal" readonly />
+              </div>
+              <div class="menu-item">
+                <span>Subjects:</span>
+                <strong id="subjects"></strong>
+              </div>
+              <div class="menu-item1">
+                <span>Streak: </span>
+                <strong id="streak"></strong>
+              </div>
+              <div class="menu-actions">
+                <button class="edit-btn">Edit</button>
+                <button class="save-btn hidden">Save</button>
+              </div>
+              <a href="./settings.html" class="menu-link">More settings →</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="date-time">
+        <div class="date"></div>
+        <div class="time"></div>
+      </div>
+    </nav>
+
+    <div class="page-wrap">
+      <h1 class="page-title">Study Analytics</h1>
+      <p class="page-subtitle">A closer look at how your study time is spread across the week.</p>
+
+      <!-- Study Analytics chart -->
+      <section class="analytics-panel">
+        <div class="section-header">
+          <h2>Hours by Day</h2>
+          <span class="hint">This week</span>
+        </div>
+        <div class="analytics-summary">
+          <div class="mini-stat">
+            <h4>Total Hours</h4>
+            <p id="analytics-total-hours">0h</p>
+          </div>
+          <div class="mini-stat">
+            <h4>Daily Average</h4>
+            <p id="analytics-avg-hours">0h</p>
+          </div>
+          <div class="mini-stat">
+            <h4>Best Day</h4>
+            <p id="analytics-best-day">0h</p>
+          </div>
+        </div>
+        <div class="bar-chart" id="study-chart"></div>
+      </section>
+
+      <!-- Weekly Calendar -->
+      <section class="calendar" style="margin: 0 0 20px;">
+        <div class="section-header">
+          <h2>Weekly Study Calendar</h2>
+        </div>
+        <div class="week"></div>
+      </section>
+
+      <!-- Exam Countdown -->
+      <section class="countdown-card" id="exam-countdown" style="margin: 0 0 20px;">
+        <div class="countdown-info">
+          <h3>Next Exam</h3>
+          <div class="exam-name"></div>
+          <div class="exam-date"></div>
+        </div>
+        <div class="countdown-number">
+          <span></span>
+          <small></small>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="achievements-panel" style="margin: 0;">
+        <div class="section-header">
+          <h2>Achievements</h2>
+          <span class="hint">Unlocked badges glow green</span>
+        </div>
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </section>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/streak.js"></script>
+    <script src="../js/analytics.js"></script>
+    <script src="../js/profile.js"></script>
+    <script src="../js/notification.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>
